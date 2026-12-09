@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Luyện Âm Chuẩn N - L | Học Liệu Tương Tác Ngữ Văn</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font chữ tiếng Việt hiện đại & sắc nét: Be Vietnam Pro & Merriweather cho trích dẫn văn học -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tải Font Awesome cho biểu tượng -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Merriweather"', 'serif'],
+                    },
+                    colors: {
+                        amberWarm: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                            800: '#92400E',
+                            900: '#78350F',
+                        },
+                        tealEdu: {
+                            50: '#F0FDFA',
+                            100: '#CCFBF1',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                            800: '#115E59',
+                        },
+                        paper: '#FDFBF7'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1E293B;
+            scroll-behavior: smooth;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            80%, 100% { transform: scale(1.6); opacity: 0; }
+        }
+        .mic-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 9999px;
+            background-color: #EF4444;
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            z-index: 0;
+        }
+        .tab-active {
+            background-color: #0F766E;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+        }
+        .literary-quote {
+            font-family: 'Merriweather', serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Hộp thông báo Toast thay thế alert() -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm w-full px-4">
+        <div class="bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-info text-amber-400 text-lg"></i>
+            <p id="toast-msg" class="text-sm font-medium leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- Header / Thanh điều hướng -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-200/70 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex items-center justify-center shadow-md font-bold text-lg tracking-tighter">
+                    N/L
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight">Giữ Tròn Tiếng Việt</h1>
+                        <span class="hidden sm:inline-block px-2.5 py-0.5 text-xs font-semibold bg-amber-100 text-amber-800 rounded-full border border-amber-200">Môn Ngữ Văn</span>
+                    </div>
+                    <p class="text-xs text-slate-500">Chuẩn hóa phát âm & chính tả phụ âm đầu N – L</p>
+                </div>
+            </div>
+
+            <!-- Menu chuyển Tab chính -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 bg-amber-50/90 p-1.5 rounded-2xl border border-amber-200/60 overflow-x-auto max-w-full">
+                <button onclick="switchTab('handbook')" id="nav-handbook" class="tab-btn tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Cẩm Nang N/L</span>
+                </button>
+                <button onclick="switchTab('test')" id="nav-test" class="tab-btn text-slate-600 hover:text-teal-700 hover:bg-white/70 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>Kiểm Tra & Đánh Giá</span>
+                </button>
+                <button onclick="switchTab('practice')" id="nav-practice" class="tab-btn text-slate-600 hover:text-teal-700 hover:bg-white/70 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <span>Câu Líu Lưỡi</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner Chào Mừng Ngữ Văn -->
+    <section class="bg-gradient-to-r from-amber-50 via-orange-50/70 to-teal-50/70 border-b border-amber-200/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="max-w-2xl space-y-2.5 text-center md:text-left">
+                <p class="literary-quote italic text-sm sm:text-base text-amber-800 font-medium">
+                    “Tiếng Việt mình đẹp lắm em ơi — Trong từng thanh điệu, tròn lời N – L.”
+                </p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+                    Chinh phục phụ âm đầu <span class="text-teal-700 underline decoration-amber-400 decoration-4 underline-offset-4">N</span> và <span class="text-amber-700 underline decoration-teal-400 decoration-4 underline-offset-4">L</span> chuẩn xác
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Khám phá bí quyết đặt lưỡi, nắm vững quy tắc chính tả kinh điển và thực hiện bài kiểm tra tương tác tích hợp nhận diện giọng nói để nhận lộ trình khắc phục dành riêng cho bạn.
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 shrink-0">
+                <button onclick="switchTab('test')" class="px-5 py-3 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-2xl shadow-lg shadow-teal-700/20 transition-all flex items-center gap-2.5 text-sm">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Làm Bài Test Ngay</span>
+                </button>
+                <button onclick="testVoiceSupport()" class="px-4 py-3 bg-white hover:bg-amber-50 text-slate-700 font-semibold rounded-2xl border border-slate-200 shadow-sm transition-all flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-volume-high text-amber-600"></i>
+                    <span>Thử Giọng Đọc Mẫu</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nội dung chính -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- PHẦN 1: CẨM NANG & MẸO PHÂN BIỆT N VÀ L -->
+        <div id="section-handbook" class="space-y-10">
+            <div>
+                <div class="flex items-center gap-2.5 mb-5">
+                    <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-800 font-bold flex items-center justify-center text-sm">1</span>
+                    <h3 class="text-xl font-bold text-slate-900">Cơ chế phát âm: Khẩu hình & Vị trí đặt lưỡi</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Thẻ Âm N -->
+                    <div class="bg-white rounded-3xl p-6 border border-teal-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 mb-2">ÂM MŨI (Nasal)</span>
+                                <h4 class="text-2xl font-extrabold text-teal-800">Phụ âm N (Nờ thấp)</h4>
+                            </div>
+                            <button onclick="speakText('Nờ. Nói năng, nôn nao, nắn nót.')" class="w-11 h-11 rounded-2xl bg-teal-50 hover:bg-teal-100 text-teal-700 flex items-center justify-center transition-colors" title="Nghe phát âm mẫu âm N">
+                                <i class="fa-solid fa-volume-high text-lg"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-teal-50/70 rounded-2xl p-4 mb-4 border border-teal-100 flex items-center gap-4">
+                            <svg viewBox="0 0 120 90" class="w-28 h-20 shrink-0">
+                                <path d="M15,45 Q35,12 95,20" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+                                <rect x="20" y="42" width="7" height="12" rx="2" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+                                <path d="M90,72 Q55,70 30,38" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
+                                <path d="M65,30 Q50,15 30,8" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="3,3" marker-end="url(#arrowN)"/>
+                                <text x="35" y="10" font-size="8" font-weight="bold" fill="#DC2626">Hơi qua mũi</text>
+                                <defs>
+                                    <marker id="arrowN" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                                        <path d="M0,0 L6,3 L0,6 Z" fill="#EF4444"/>
+                                    </marker>
+                                </defs>
+                            </svg>
+                            <div class="text-xs sm:text-sm text-slate-700 space-y-1">
+                                <p class="font-bold text-teal-900">Điểm chạm: Đầu lưỡi chạm mặt sau răng cửa trên / lợi trên.</p>
+                                <p class="text-slate-600">Lưỡi <strong>bè ngang</strong>, bít kín khoang miệng để luồng hơi thoát hoàn toàn lên <strong>khoang mũi</strong>.</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check-circle text-teal-600 mt-1"></i>
+                                <span><strong>Mẹo kiểm tra:</strong> Đặt nhẹ ngón tay lên cánh mũi khi nói "Nà, Nê, Nô", bạn sẽ thấy cánh mũi <strong>rung nhẹ</strong>. Nếu bịt mũi lại sẽ không thể phát âm tròn chữ N.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check-circle text-teal-600 mt-1"></i>
+                                <span><strong>Khẩu hình:</strong> Môi mở tự nhiên, không bặm môi, đầu lưỡi thả lỏng áp sát chân răng trên.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Thẻ Âm L -->
+                    <div class="bg-white rounded-3xl p-6 border border-amber-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-2">ÂM BÊN (Lateral)</span>
+                                <h4 class="text-2xl font-extrabold text-amber-800">Phụ âm L (Lờ cao)</h4>
+                            </div>
+                            <button onclick="speakText('Lờ. Lung linh, lấp lánh, lanh lợi.')" class="w-11 h-11 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-700 flex items-center justify-center transition-colors" title="Nghe phát âm mẫu âm L">
+                                <i class="fa-solid fa-volume-high text-lg"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-amber-50/80 rounded-2xl p-4 mb-4 border border-amber-100 flex items-center gap-4">
+                            <svg viewBox="0 0 120 90" class="w-28 h-20 shrink-0">
+                                <path d="M15,45 Q35,12 95,20" fill="none" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+                                <rect x="20" y="42" width="7" height="12" rx="2" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+                                <path d="M90,72 Q55,68 48,25" fill="none" stroke="#0D9488" stroke-width="7" stroke-linecap="round"/>
+                                <path d="M70,50 Q45,55 15,58" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="3,3" marker-end="url(#arrowL)"/>
+                                <text x="14" y="72" font-size="8" font-weight="bold" fill="#1D4ED8">Hơi qua 2 bên lưỡi</text>
+                                <defs>
+                                    <marker id="arrowL" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                                        <path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/>
+                                    </marker>
+                                </defs>
+                            </svg>
+                            <div class="text-xs sm:text-sm text-slate-700 space-y-1">
+                                <p class="font-bold text-amber-900">Điểm chạm: Đầu lưỡi cong lên chạm vòm ngạc cứng (sâu hơn lợi).</p>
+                                <p class="text-slate-600">Lưỡi <strong>thon gọn</strong>, luồng hơi từ họng thoát ra <strong>hai bên rìa lưỡi</strong> qua miệng.</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check-circle text-amber-600 mt-1"></i>
+                                <span><strong>Mẹo kiểm tra:</strong> Bịt nhẹ hai cánh mũi vẫn phát âm chữ "La, Lê, Lô" rõ ràng, trong trẻo vì hơi không đi qua mũi.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check-circle text-amber-600 mt-1"></i>
+                                <span><strong>Khẩu hình:</strong> Đầu lưỡi uốn cong lên trên, sau đó bật nhẹ xuống khi phát âm.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 Quy tắc chính tả -->
+            <div>
+                <div class="flex items-center gap-2.5 mb-5">
+                    <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 font-bold flex items-center justify-center text-sm">2</span>
+                    <h3 class="text-xl font-bold text-slate-900">Quy tắc chính tả kinh điển trong Tiếng Việt</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold mb-3">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h5 class="font-bold text-slate-900 mb-2">1. Quy tắc Từ Láy</h5>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                                • <strong>Láy vần</strong> (khác phụ âm đầu): Hầu hết dùng <strong>L</strong>, không dùng N.<br>
+                                • <strong>Láy âm</strong>: N láy với N; L láy với L (ít khi N láy với L).
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-xs text-slate-700 border border-slate-100">
+                            <strong>VD:</strong> <em>lơ mơ, lúng túng, cheo leo, khéo léo, lấp lánh, nôn nao, nắn nót.</em>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold mb-3">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <h5 class="font-bold text-slate-900 mb-2">2. Từ chỉ vị trí & phủ định</h5>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                                Các từ chỉ định, vị trí, thời gian hoặc mang ý nghĩa phủ định luôn viết với <strong>N</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-xs text-slate-700 border border-slate-100">
+                            <strong>VD:</strong> <em>này, nọ, nay, nãy, nơi, nào, đâu nấy, không nên, chẳng nề.</em>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold mb-3">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+                            <h5 class="font-bold text-slate-900 mb-2">3. Âm đệm (o, u)</h5>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                                Phụ âm <strong>N</strong> hầu như <strong>không đứng trước</strong> âm đệm <em>o, u</em> (trừ từ <em>noãn</em>). Khi gặp vần có âm đệm, hãy nghĩ ngay tới <strong>L</strong>!
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-xs text-slate-700 border border-slate-100">
+                            <strong>VD:</strong> <em>loa, loay hoay, luật lệ, luân lưu, luyện tập, loáng thoáng.</em>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center font-bold mb-3">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                            </div>
+                            <h5 class="font-bold text-slate-900 mb-2">4. Từ Hán Việt đồng nghĩa</h5>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                                Liên hệ nghĩa Hán Việt giúp tránh nhầm lẫn: <strong>Niên</strong> (năm), <strong>Nữ</strong> (con gái), <strong>Lương</strong> (tốt/lương thực), <strong>Lâm</strong> (rừng).
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-xs text-slate-700 border border-slate-100">
+                            <strong>VD:</strong> <em>thiếu niên, phụ nữ, lương thiện, kiểm lâm, lưu niệm.</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.3 Bảng đối chiếu -->
+            <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-800 font-bold flex items-center justify-center text-sm">3</span>
+                        <h3 class="text-xl font-bold text-slate-900">Bảng đối chiếu các cặp từ dễ nhầm lẫn</h3>
+                    </div>
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="pair-search" oninput="filterWordPairs()" placeholder="Tìm từ (VD: nói, lặng, nồi...)" class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                                    <th class="py-3.5 px-4 font-bold">Từ bắt đầu bằng N</th>
+                                    <th class="py-3.5 px-4 font-bold">Ngữ nghĩa & Ví dụ (N)</th>
+                                    <th class="py-3.5 px-4 font-bold border-l border-slate-200">Từ bắt đầu bằng L</th>
+                                    <th class="py-3.5 px-4 font-bold">Ngữ nghĩa & Ví dụ (L)</th>
+                                    <th class="py-3.5 px-4 font-bold text-center">Nghe đối chiếu</th>
+                                </tr>
+                            </thead>
+                            <tbody id="word-pairs-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHẦN 2 & 3: BÀI KIỂM TRA NĂNG LỰC -->
+        <div id="section-test" class="hidden space-y-8">
+            <div id="test-intro-card" class="bg-white rounded-3xl p-6 sm:p-10 border border-amber-200/80 shadow-sm text-center max-w-3xl mx-auto">
+                <div class="w-16 h-16 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto mb-5 text-2xl border border-teal-100">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Bài Kiểm Tra Đánh Giá Năng Lực N – L</h3>
+                <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                    Bài kiểm tra gồm <strong>12 câu hỏi</strong> kết hợp giữa <strong>Trắc nghiệm chính tả Ngữ Văn</strong> (8 câu) và <strong>Thực hành phát âm trực tiếp qua Micro</strong> (4 câu). Hệ thống sẽ phân tích lỗi sai cụ thể (nhầm N thành L hay L thành N) và đề xuất lộ trình rèn luyện phù hợp.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mb-8">
+                    <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/60">
+                        <div class="font-bold text-amber-900 text-sm mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-nib"></i> Phần A: Nhận diện Chính tả & Ngữ cảnh
+                        </div>
+                        <p class="text-xs text-slate-600">Hoàn thành câu văn, ca dao, tục ngữ và từ ghép tiếng Việt chuẩn xác.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/60">
+                        <div class="font-bold text-teal-900 text-sm mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-microphone"></i> Phần B: Kiểm tra Phát âm (Voice AI)
+                        </div>
+                        <p class="text-xs text-slate-600">Đọc to cụm từ hoặc câu líu lưỡi. Có nút bỏ qua nếu thiết bị không có Micro.</p>
+                    </div>
+                </div>
+
+                <button onclick="startNewTest()" class="px-8 py-4 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-2xl shadow-lg shadow-teal-700/25 transition-all text-base inline-flex items-center gap-3">
+                    <span>Bắt Đầu Làm Bài Kiểm Tra</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div id="test-active-area" class="hidden max-w-3xl mx-auto space-y-6">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-700 mb-2">
+                        <span id="question-counter">Câu 1 / 12</span>
+                        <span id="question-type-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Phần A: Chính tả Ngữ Văn</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="test-progress-bar" class="h-full bg-teal-600 transition-all duration-300 rounded-full" style="width: 8.33%;"></div>
+                    </div>
+                </div>
+
+                <div id="question-card" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm"></div>
+            </div>
+
+            <div id="test-result-area" class="hidden max-w-4xl mx-auto space-y-8">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="relative w-36 h-36 shrink-0 flex items-center justify-center rounded-full bg-gradient-to-br from-teal-50 to-amber-50 border-8 border-teal-600 shadow-inner">
+                            <div class="text-center">
+                                <span id="result-score-ten" class="block text-3xl sm:text-4xl font-extrabold text-slate-900">8.5</span>
+                                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Thang điểm 10</span>
+                            </div>
+                        </div>
+
+                        <div class="flex-grow text-center md:text-left space-y-3">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold" id="result-level-badge">
+                                Mức độ 3: Phân biệt chuẩn xác
+                            </div>
+                            <h3 id="result-level-title" class="text-2xl font-extrabold text-slate-900">Chúc mừng! Khả năng phát âm và chính tả rất tốt</h3>
+                            <p id="result-level-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                            
+                            <div class="grid grid-cols-3 gap-3 pt-2">
+                                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-center">
+                                    <span id="stat-correct" class="block text-lg font-extrabold text-teal-700">10/12</span>
+                                    <span class="text-xs text-slate-500">Câu đạt chuẩn</span>
+                                </div>
+                                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-center">
+                                    <span id="stat-n-to-l" class="block text-lg font-extrabold text-rose-600">1</span>
+                                    <span class="text-xs text-slate-500">Lỗi nhầm N → L</span>
+                                </div>
+                                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-center">
+                                    <span id="stat-l-to-n" class="block text-lg font-extrabold text-amber-600">1</span>
+                                    <span class="text-xs text-slate-500">Lỗi nhầm L → N</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50/60 rounded-3xl p-6 sm:p-8 border border-amber-200 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
+                            <i class="fa-solid fa-kit-medical"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-extrabold text-slate-900">Phác Đồ & Biện Pháp Khắc Phục Cá Nhân Hóa</h4>
+                            <p class="text-xs text-amber-800">Lộ trình rèn luyện được thiết kế riêng dựa trên kết quả bài làm của bạn</p>
+                        </div>
+                    </div>
+                    <div id="remedy-plan-content" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4"></div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <h4 class="text-lg font-extrabold text-slate-900">Chi tiết bài làm & Giải thích Ngữ Văn</h4>
+                        <button onclick="startNewTest()" class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold rounded-xl transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Làm Đề Mới Ngẫu Nhiên</span>
+                        </button>
+                    </div>
+                    <div id="result-details-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHẦN 4: CÂU LÍU LƯỠI -->
+        <div id="section-practice" class="hidden space-y-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-2xl font-extrabold text-slate-900">Kho Câu Líu Lưỡi (Tongue Twisters) Ngữ Văn</h3>
+                    <p class="text-sm text-slate-600 mt-1">Luyện phản xạ cơ lưỡi từ chậm đến nhanh. Nghe mẫu, bấm giờ hoặc đọc trực tiếp vào Micro để kiểm tra độ chuẩn xác.</p>
+                </div>
+                <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 self-start">
+                    <button onclick="filterTwisters('all')" class="twister-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-teal-700 text-white" data-level="all">Tất cả</button>
+                    <button onclick="filterTwisters('easy')" class="twister-filter px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100" data-level="easy">Cơ bản</button>
+                    <button onclick="filterTwisters('medium')" class="twister-filter px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100" data-level="medium">Trung bình</button>
+                    <button onclick="filterTwisters('hard')" class="twister-filter px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100" data-level="hard">Thử thách</button>
+                </div>
+            </div>
+
+            <div id="twisters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 Học Liệu Tương Tác Môn Ngữ Văn — Giữ Gìn Sự Trong Sáng Của Tiếng Việt.</p>
+            <p class="flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-info text-teal-600"></i>
+                <span>Tích hợp giọng đọc dự phòng đa thiết bị cho điện thoại & máy tính.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT XỬ LÝ LOGIC, SPEECH API + CLOUD FALLBACK & NGÂN HÀNG CÂU HỎI -->
+    <script>
+        const wordPairsData = [
+            { nWord: "Nói", nDesc: "Phát ra tiếng, diễn đạt ý nghĩ (lời nói)", lWord: "Lói", lDesc: "Ánh sáng chói lòa, tia sáng lóe lên (chói lói)", sentence: "Nói năng lưu loát dưới ánh nắng chói lói." },
+            { nWord: "Nặng", nDesc: "Có trọng lượng lớn, trái với nhẹ (nặng nề)", lWord: "Lặng", lDesc: "Yên ắng, không có tiếng động (im lặng, lặng lẽ)", sentence: "Đêm khuya thanh vắng, không gian lặng thinh đầy tâm sự nặng lòng." },
+            { nWord: "Nắm", nDesc: "Gộp chặt lại trong lòng bàn tay (nắm tay, nắm cơm)", lWord: "Lắm", lDesc: "Rất nhiều, ở mức độ cao (nhiều lắm, giỏi lắm)", sentence: "Em bé nắm chặt tay mẹ vì vui mừng lắm." },
+            { nWord: "Nồi", nDesc: "Dụng cụ dùng để nấu ăn (nồi cơm, nồi đất)", lWord: "Lồi", lDesc: "Nhô cao lên khỏi bề mặt (lồi lõm, gương cầu lồi)", sentence: "Chiếc nồi đồng cũ bị lồi một vết nhỏ ở đáy." },
+            { nWord: "Nương", nDesc: "Đất trồng trọt trên đồi núi; tựa vào (nương rẫy, nương tựa)", lWord: "Lương", lDesc: "Tiền công; thực phẩm; hiền lành (lương thiện, lương thực)", sentence: "Người nông dân lương thiện chăm chỉ làm nương rẫy." },
+            { nWord: "Nẻo", nDesc: "Đường đi, phương hướng (mọi nẻo đường)", lWord: "Lẻo", lDesc: "Ít ỏi, rời rạc; hay nói khéo (lẻo mép, lẻo đẻo)", sentence: "Chú cún con cứ chạy lẻo đẻo theo chân chủ trên mọi nẻo đường." },
+            { nWord: "Nếp", nDesc: "Gạo dẻo; thói quen tốt (gạo nếp, nề nếp)", lWord: "Lếp", lDesc: "Hạt lép, không có nhân bên trong (thóc lếp)", sentence: "Mùa màng bội thu, lúa nếp trĩu bông không có hạt lếp." },
+            { nWord: "Nung", nDesc: "Đốt ở nhiệt độ cao (nung gạch, nung nấu)", lWord: "Lung", lDesc: "Lắc lư, không vững; rực rỡ (lung lay, lung linh)", sentence: "Ngọn lửa nung đỏ rực làm ánh đèn thêm lung linh." },
+            { nWord: "No", nDesc: "Ăn đủ, không đói (no ấm, no nê)", lWord: "Lo", lDesc: "Bận tâm, suy nghĩ nhiều (lo lắng, lo âu)", sentence: "Cuộc sống ấm no giúp người dân vơi bớt nỗi lo toan." },
+            { nWord: "Nỡ", nDesc: "Đành lòng làm điều gì đó (nỡ lòng nào)", lWord: "Lỡ", lDesc: "Trượt mất cơ hội, sai sót (lỡ hẹn, lầm lỡ)", sentence: "Vì trời mưa to nên tôi lỡ chuyến xe, không nỡ để bạn chờ lâu." }
+        ];
+
+        const mcqBank = [
+            {
+                id: "mcq1",
+                prompt: "Điền từ đúng vào câu ca dao sau:\n“___ chiêm lấp ló đầu bờ / Hễ nghe tiếng sấm phất cờ mà lên.”",
+                options: ["Lúa", "Núa"],
+                answer: "Lúa",
+                errorTypeIfWrong: "L_TO_N",
+                explanation: "‘Lúa’ (cây lương thực) viết với phụ âm đầu L. Đây là câu ca dao quen thuộc miêu tả sự sinh trưởng kỳ diệu của cây lúa chiêm."
+            },
+            {
+                id: "mcq2",
+                prompt: "Chọn từ đúng chính tả để hoàn thành thành ngữ: “___ ăn nết ở”.",
+                options: ["Nết", "Lết"],
+                answer: "Nết",
+                errorTypeIfWrong: "N_TO_L",
+                explanation: "‘Nết ăn nết ở’ chỉ thói quen, tư cách, đạo đức sinh hoạt của con người, viết với phụ âm N."
+            },
+            {
+                id: "mcq3",
+                prompt: "Từ nào dưới đây viết ĐÚNG chính tả theo quy tắc từ láy?",
+                options: ["Lúng túng", "Núng túng"],
+                answer: "Lúng túng",
+                errorTypeIfWrong: "L_TO_N",
+                explanation: "Theo quy tắc láy vần (-ung), phụ âm đầu L được sử dụng (‘lúng túng’), không dùng N."
+            },
+            {
+                id: "mcq4",
+                prompt: "Điền từ thích hợp vào câu văn: “Mặt hồ thu phẳng ___ như một tấm gương khổng lồ.”",
+                options: ["lặng", "nặng"],
+                answer: "lặng",
+                errorTypeIfWrong: "L_TO_N",
+                explanation: "‘Phẳng lặng’ (L) nghĩa là yên ả, không gợn sóng. Còn ‘nặng’ (N) chỉ trọng lượng."
+            },
+            {
+                id: "mcq5",
+                prompt: "Chọn cụm từ viết đúng chính tả hoàn toàn:",
+                options: ["Nồng nàn", "Lồng làn"],
+                answer: "Nồng nàn",
+                errorTypeIfWrong: "N_TO_L",
+                explanation: "‘Nồng nàn’ là từ láy âm đầu N, diễn tả tình cảm sâu đậm, thiết tha."
+            },
+            {
+                id: "mcq6",
+                prompt: "Theo quy tắc âm đệm (o, u), từ nào sau đây viết ĐÚNG chính tả?",
+                options: ["Loay hoay", "Noay hoay"],
+                answer: "Loay hoay",
+                errorTypeIfWrong: "L_TO_N",
+                explanation: "Phụ âm N không đứng trước vần có âm đệm o/u (như -oay). Do đó phải viết là ‘Loay hoay’."
+            },
+            {
+                id: "mcq7",
+                prompt: "Điền từ chỉ định đúng vào câu: “Từ ngày ___ về sau, cô Tấm sống hạnh phúc bên nhà vua.”",
+                options: ["nọ", "lọ"],
+                answer: "nọ",
+                errorTypeIfWrong: "N_TO_L",
+                explanation: "Các từ chỉ thời gian, vị trí như ‘này, nọ, nay, nãy’ luôn viết với phụ âm N. (‘Lọ’ là chiếc bình nhỏ)."
+            },
+            {
+                id: "mcq8",
+                prompt: "Hoàn thành câu thơ trong bài 'Việt Bắc' (Tố Hữu): “Mình về mình có nhớ ta / Mười lăm năm ấy thiết tha mặn ___.”",
+                options: ["nồng", "lồng"],
+                answer: "nồng",
+                errorTypeIfWrong: "N_TO_L",
+                explanation: "‘Mặn nồng’ (viết với N) chỉ tình cảm gắn bó sâu sắc, thủy chung giữa cán bộ kháng chiến và đồng bào Việt Bắc."
+            },
+            {
+                id: "mcq9",
+                prompt: "Chọn từ đúng nghĩa Hán Việt chỉ người có phẩm chất đạo đức tốt đẹp, hiền lành:",
+                options: ["Lương thiện", "Nương thiện"],
+                answer: "Lương thiện",
+                errorTypeIfWrong: "L_TO_N",
+                explanation: "Yếu tố Hán Việt ‘Lương’ (lành, tốt) viết với L: ‘lương thiện’, ‘lương tâm’."
+            },
+            {
+                id: "mcq10",
+                prompt: "Điền từ đúng vào câu: “Bà lão ___ từng hạt gạo trắng ngần vào chiếc giỏ tre.”",
+                options: ["nâng niu", "lâng liu"],
+                answer: "nâng niu",
+                errorTypeIfWrong: "N_TO_L",
+                explanation: "‘Nâng niu’ (láy âm đầu N) nghĩa là giữ gìn, trân trọng hết mực."
+            },
+            {
+                id: "mcq11",
+                prompt: "Chọn từ viết ĐÚNG chính tả chỉ sự lao động vất vả, cần cù:",
+                options: ["Làm lụng", "Nàm nụng"],
+                answer: "Làm lụng",
+                errorTypeIfWrong: "L_TO_N",
+                explanation: "‘Làm lụng’ viết với phụ âm đầu L, chỉ công việc lao động chân tay vất vả."
+            },
+            {
+                id: "mcq12",
+                prompt: "Từ nào dưới đây viết ĐÚNG chính tả?",
+                options: ["Nề nếp", "Lề lếp"],
+                answer: "Nề nếp",
+                errorTypeIfWrong: "N_TO_L",
+                explanation: "‘Nề nếp’ (viết với N) chỉ trật tự, quy củ, thói quen tốt được duy trì ổn định."
+            }
+        ];
+
+        const voiceTestBank = [
+            {
+                id: "v1",
+                targetText: "Lúa nếp là lúa nếp làng",
+                keywords: ["lúa", "nếp", "làng"],
+                hint: "Chú ý: 'Lúa' (uốn lưỡi), 'nếp' (hơi qua mũi), 'làng' (uốn lưỡi)."
+            },
+            {
+                id: "v2",
+                targetText: "Nồi đồng nấu ốc nồi đất nấu ếch",
+                keywords: ["nồi", "nấu"],
+                hint: "Tất cả các từ 'Nồi' và 'Nấu' đều bắt đầu bằng âm mũi N."
+            },
+            {
+                id: "v3",
+                targetText: "Nói năng lưu loát",
+                keywords: ["nói", "năng", "lưu", "loát"],
+                hint: "Hai chữ đầu âm mũi N ('Nói năng'), hai chữ sau uốn lưỡi L ('lưu loát')."
+            },
+            {
+                id: "v4",
+                targetText: "Lên non tìm lối",
+                keywords: ["lên", "non", "lối"],
+                hint: "'Lên' (L) - 'non' (N) - 'lối' (L)."
+            },
+            {
+                id: "v5",
+                targetText: "Nắng lung linh trên lá non",
+                keywords: ["nắng", "lung", "linh", "lá", "non"],
+                hint: "Phân biệt rõ 'Nắng' (N) và 'lung linh', 'lá' (L)."
+            },
+            {
+                id: "v6",
+                targetText: "Làng nọ có người phụ nữ lương thiện",
+                keywords: ["làng", "nọ", "nữ", "lương"],
+                hint: "'Làng' (L), 'nọ' (N), 'nữ' (N), 'lương' (L)."
+            }
+        ];
+
+        const tongueTwistersData = [
+            {
+                id: 1,
+                level: "easy",
+                levelLabel: "Cơ bản",
+                title: "Câu ca dao Lúa Nếp",
+                text: "Lúa nếp là lúa nếp làng,\nLúa lên lớp lớp lòng nàng lâng lâng.",
+                focus: "Luyện chuyển đổi nhanh giữa N (nếp, nàng) và L (lúa, làng, lên, lớp, lòng, lâng)."
+            },
+            {
+                id: 2,
+                level: "easy",
+                levelLabel: "Cơ bản",
+                title: "Nồi đồng nấu ốc",
+                text: "Nồi đồng nấu ốc, nồi đất nấu ếch.",
+                focus: "Giữ vững âm mũi N liên tiếp không bị trượt sang L."
+            },
+            {
+                id: 3,
+                level: "medium",
+                levelLabel: "Trung bình",
+                title: "Con lươn nó luồn",
+                text: "Con lươn nó luồn qua lườn em.",
+                focus: "Phân biệt chữ 'nó' (N) xen giữa các từ bắt đầu bằng L (lươn, luồn, lườn)."
+            },
+            {
+                id: 4,
+                level: "medium",
+                levelLabel: "Trung bình",
+                title: "Nàng Lê lên núi",
+                text: "Nàng Lê lên núi lấy nước nấu lòng.",
+                focus: "Đan xen nhịp nhàng: Nàng (N) - Lê (L) - lên (L) - núi (N) - lấy (L) - nước (N) - nấu (N) - lòng (L)."
+            },
+            {
+                id: 5,
+                level: "hard",
+                levelLabel: "Thử thách",
+                title: "Ông Lê lấp lỗ",
+                text: "Ông Lê lấp lỗ lò, ông Lò lấp lỗ lê, hai ông lấp lộn lỗ lò lỗ lê.",
+                focus: "Thử thách tốc độ uốn lưỡi âm L liên tục ở cường độ cao."
+            },
+            {
+                id: 6,
+                level: "hard",
+                levelLabel: "Thử thách",
+                title: "Nếu nói lầm lẫn",
+                text: "Nếu nói lầm lẫn thì lại nói lại, nói lầm lẫn mãi nên lại phải nói lại luôn.",
+                focus: "Bài tập tổng hợp đỉnh cao kết hợp N (nếu, nói, nên) và L (lầm, lẫn, lại, luôn)."
+            }
+        ];
+
+        // ==========================================
+        // 2. TIỆN ÍCH THÔNG BÁO & BỘ ĐỌC TTS ĐA LỚP CHO ĐIỆN THOẠI
+        // ==========================================
+        function showToast(message, type = 'info') {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-msg');
+            const icon = document.getElementById('toast-icon');
+
+            msg.textContent = message;
+            if (type === 'success') {
+                icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+            } else if (type === 'warning') {
+                icon.className = 'fa-solid fa-triangle-exclamation text-amber-400 text-lg';
+            } else {
+                icon.className = 'fa-solid fa-circle-info text-sky-400 text-lg';
+            }
+
+            box.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        const mobileAudioPlayer = new Audio();
+        mobileAudioPlayer.setAttribute('playsinline', '');
+        mobileAudioPlayer.preload = 'auto';
+        let mobileUnlocked = false;
+        let sharedAudioCtx = null;
+        let activeSpeechToken = 0;
+        let cachedVoices = [];
+        window._activeUtterance = null;
+
+        function unlockMobileAudio() {
+            if (mobileUnlocked) return;
+            mobileUnlocked = true;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx && !sharedAudioCtx) {
+                    sharedAudioCtx = new AudioCtx();
+                    if (sharedAudioCtx.state === 'suspended') {
+                        sharedAudioCtx.resume().catch(() => {});
+                    }
+                }
+                mobileAudioPlayer.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+                const p = mobileAudioPlayer.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(() => {
+                        mobileAudioPlayer.pause();
+                        mobileAudioPlayer.currentTime = 0;
+                    }).catch(() => {});
+                }
+            } catch (_) {}
+        }
+        document.addEventListener('touchstart', unlockMobileAudio, { once: true, passive: true });
+        document.addEventListener('click', unlockMobileAudio, { once: true, passive: true });
+
+        function refreshViVoices() {
+            if (!('speechSynthesis' in window)) return;
+            cachedVoices = window.speechSynthesis.getVoices() || [];
+        }
+        if ('speechSynthesis' in window) {
+            refreshViVoices();
+            window.speechSynthesis.onvoiceschanged = refreshViVoices;
+            let pollCount = 0;
+            const pollTimer = setInterval(() => {
+                pollCount++;
+                refreshViVoices();
+                if (cachedVoices.length > 0 || pollCount >= 10) clearInterval(pollTimer);
+            }, 250);
+        }
+
+        function splitViChunks(text, maxLen = 175) {
+            const clean = String(text || '').replace(/\s+/g, ' ').trim();
+            if (!clean) return [];
+            const parts = clean.split(/(?<=[.!?,;:])\s+/);
+            const chunks = [];
+            let cur = '';
+            for (const p of parts) {
+                if ((cur + ' ' + p).trim().length <= maxLen) {
+                    cur = (cur + ' ' + p).trim();
+                } else {
+                    if (cur) chunks.push(cur);
+                    cur = p.slice(0, maxLen);
+                }
+            }
+            if (cur) chunks.push(cur);
+            return chunks;
+        }
+
+        function playCloudViFallback(text, rate, token) {
+            const chunks = splitViChunks(text, 175);
+            if (!chunks.length) return;
+            let idx = 0;
+            const nextChunk = () => {
+                if (token !== activeSpeechToken || idx >= chunks.length) return;
+                const chunk = chunks[idx++];
+                const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${encodeURIComponent(chunk)}`;
+                mobileAudioPlayer.onended = nextChunk;
+                mobileAudioPlayer.onerror = () => {
+                    showToast("Không thể phát âm thanh. Hãy kiểm tra mạng hoặc bật âm lượng media trên điện thoại.", "warning");
+                };
+                mobileAudioPlayer.src = url;
+                mobileAudioPlayer.playbackRate = rate || 0.9;
+                const p = mobileAudioPlayer.play();
+                if (p && typeof p.catch === 'function') {
+                    p.catch(() => showToast("Trình duyệt chặn tự động phát. Hãy bấm lại nút Nghe!", "warning"));
+                }
+            };
+            nextChunk();
+        }
+
+        function speakText(text, rate = 0.9) {
+            activeSpeechToken++;
+            const token = activeSpeechToken;
+            try {
+                mobileAudioPlayer.pause();
+            } catch (_) {}
+
+            if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance === 'undefined') {
+                playCloudViFallback(text, rate, token);
+                return;
+            }
+
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+                window.speechSynthesis.cancel();
+            }
+
+            refreshViVoices();
+            const viVoice = cachedVoices.find(v => v.lang && (v.lang.toLowerCase().includes('vi') || v.lang.toLowerCase().includes('vn')));
+
+            // Nếu thiết bị Android/WebView chưa cài gói giọng Tiếng Việt, chuyển thẳng sang Cloud TTS Tiếng Việt chuẩn
+            if (cachedVoices.length > 0 && !viVoice) {
+                playCloudViFallback(text, rate, token);
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'vi-VN';
+            utterance.rate = rate;
+            if (viVoice) utterance.voice = viVoice;
+            utterance.onerror = () => {
+                if (token === activeSpeechToken) {
+                    playCloudViFallback(text, rate, token);
+                }
+            };
+            window._activeUtterance = utterance;
+            setTimeout(() => {
+                if (token === activeSpeechToken) {
+                    window.speechSynthesis.speak(utterance);
+                }
+            }, 50);
+        }
+
+        function submitMcqAnswer(selectedOption) {
+            const q = currentQuestions[currentIndex];
+            const isCorrect = selectedOption === q.answer;
+            userAnswers.push({
+                question: q,
+                userAnswer: selectedOption,
+                isCorrect: isCorrect,
+                skipped: false,
+                errorType: isCorrect ? null : q.errorTypeIfWrong
+            });
+            nextQuestionOrFinish();
+        }
+
+        let currentVoiceEvaluation = null;
+
+        function startTestVoiceRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast("Trình duyệt không hỗ trợ nhận diện giọng nói. Bạn có thể bấm 'Bỏ qua câu này'.", "warning");
+                return;
+            }
+
+            if (activeRecognition) {
+                try { activeRecognition.stop(); } catch (e) {}
+            }
+
+            const q = currentQuestions[currentIndex];
+            const btn = document.getElementById('btn-record-test');
+            const label = document.getElementById('record-btn-label');
+            const transcriptBox = document.getElementById('voice-transcript-box');
+            const transcriptText = document.getElementById('voice-transcript-text');
+            const nextBtn = document.getElementById('btn-next-voice');
+
+            const recognition = new SpeechRecognition();
+            activeRecognition = recognition;
+            recognition.lang = 'vi-VN';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            btn.classList.add('mic-pulse');
+            label.textContent = "Đang nghe bạn đọc...";
+
+            recognition.onresult = (event) => {
+                const spoken = event.results[0][0].transcript.toLowerCase().trim();
+                transcriptBox.classList.remove('hidden');
+                transcriptText.textContent = `“${spoken}”`;
+
+                const evalResult = evaluateSpokenNL(spoken, q.targetText);
+                currentVoiceEvaluation = { spoken, ...evalResult };
+
+                nextBtn.classList.remove('hidden');
+                if (evalResult.isCorrect) {
+                    showToast("Tuyệt vời! Bạn phát âm chuẩn xác các âm N – L.", "success");
+                } else {
+                    showToast("Hệ thống ghi nhận có sự nhầm lẫn N/L. Bạn có thể đọc lại hoặc bấm Tiếp tục.", "warning");
+                }
+            };
+
+            recognition.onerror = () => {
+                showToast("Không thu được âm thanh. Vui lòng kiểm tra quyền Micro hoặc bấm 'Bỏ qua câu này'.", "warning");
+            };
+
+            recognition.onend = () => {
+                if (btn) btn.classList.remove('mic-pulse');
+                if (label) label.textContent = "Bấm để Đọc lại";
+            };
+
+            try {
+                recognition.start();
+            } catch (err) {
+                btn.classList.remove('mic-pulse');
+                label.textContent = "Bấm để Đọc";
+                showToast("Không thể khởi động Micro trên trình duyệt này.", "warning");
+            }
+        }
+
+        function renderCurrentQuestion() {
+            const q = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+            const progressPercent = ((currentIndex + 1) / total) * 100;
+
+            document.getElementById('question-counter').textContent = `Câu ${currentIndex + 1} / ${total}`;
+            document.getElementById('test-progress-bar').style.width = `${progressPercent}%`;
+
+            const badge = document.getElementById('question-type-badge');
+            const card = document.getElementById('question-card');
+
+            if (q.type === 'MCQ') {
+                badge.textContent = "Phần A: Trắc nghiệm Chính tả & Ngữ Văn";
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+
+                const displayPrompt = q.promptText || q.prompt;
+                card.innerHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Chọn đáp án đúng nhất</span>
+                            <h4 class="text-lg sm:text-xl font-bold text-slate-900 mt-2 whitespace-pre-line leading-relaxed">${displayPrompt}</h4>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${q.options.map((opt, idx) => `
+                                <button data-opt-index="${idx}" class="mcq-opt-btn p-4 sm:p-5 rounded-2xl border-2 border-slate-200 hover:border-teal-600 hover:bg-teal-50/50 text-left font-bold text-base sm:text-lg text-slate-800 transition-all flex items-center justify-between group">
+                                    <span>${opt}</span>
+                                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-teal-600 transition-colors"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                card.querySelectorAll('.mcq-opt-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const optIdx = Number(btn.getAttribute('data-opt-index'));
+                        submitMcqAnswer(q.options[optIdx]);
+                    });
+                });
+            } else {
+                badge.textContent = "Phần B: Thực hành Phát âm qua Micro";
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800";
+
+                card.innerHTML = `
+                    <div class="space-y-6 text-center">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Đọc to và rõ ràng câu sau vào Micro</span>
+                            <div class="mt-4 p-5 sm:p-6 rounded-2xl bg-amber-50/80 border border-amber-200">
+                                <p class="literary-quote text-xl sm:text-2xl font-bold text-slate-900">“${q.targetText}”</p>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-2.5"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> ${q.hint}</p>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center py-2 space-y-4">
+                            <div class="flex items-center gap-4">
+                                <button id="btn-listen-sample" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2">
+                                    <i class="fa-solid fa-volume-high text-teal-700"></i>
+                                    <span>Nghe mẫu</span>
+                                </button>
+                                <button id="btn-record-test" onclick="startTestVoiceRecognition()" class="relative px-6 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-600/25 transition-all flex items-center gap-2.5">
+                                    <i class="fa-solid fa-microphone"></i>
+                                    <span id="record-btn-label">Bấm để Đọc</span>
+                                </button>
+                            </div>
+
+                            <div id="voice-transcript-box" class="hidden w-full max-w-lg p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm">
+                                <p class="text-xs text-slate-400 mb-1">Hệ thống nghe được:</p>
+                                <p id="voice-transcript-text" class="font-bold text-slate-800 text-base"></p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <button onclick="skipVoiceQuestion()" class="text-xs sm:text-sm text-slate-500 hover:text-slate-700 underline font-medium">
+                                Thiết bị không có Micro? Bỏ qua câu này
+                            </button>
+                            <button id="btn-next-voice" onclick="confirmVoiceQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition-all">
+                                Tiếp tục <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('btn-listen-sample').addEventListener('click', () => {
+                    speakText(q.targetText, 0.85);
+                });
+            }
+        }
+
+        function showFinalResults() {
+            document.getElementById('test-active-area').classList.add('hidden');
+            document.getElementById('test-result-area').classList.remove('hidden');
+
+            const gradedItems = userAnswers.filter(a => !a.skipped);
+            const totalGraded = gradedItems.length || 1;
+            const correctCount = gradedItems.filter(a => a.isCorrect).length;
+
+            let nToLCount = 0;
+            let lToNCount = 0;
+            gradedItems.forEach(item => {
+                if (item.errorType === "N_TO_L") nToLCount++;
+                if (item.errorType === "L_TO_N") lToNCount++;
+            });
+
+            const scoreTen = ((correctCount / totalGraded) * 10).toFixed(1);
+            document.getElementById('result-score-ten').textContent = scoreTen;
+            document.getElementById('stat-correct').textContent = `${correctCount}/${totalGraded}`;
+            document.getElementById('stat-n-to-l').textContent = nToLCount;
+            document.getElementById('stat-l-to-n').textContent = lToNCount;
+
+            const badge = document.getElementById('result-level-badge');
+            const title = document.getElementById('result-level-title');
+            const desc = document.getElementById('result-level-desc');
+            const remedyContainer = document.getElementById('remedy-plan-content');
+
+            let tendencyNote = "";
+            if (nToLCount > lToNCount) {
+                tendencyNote = " Bạn có xu hướng đọc/viết nhầm âm N thành L (quên đưa hơi lên mũi).";
+            } else if (lToNCount > nToLCount) {
+                tendencyNote = " Bạn có xu hướng nhầm âm L thành N (chưa uốn cong đầu lưỡi chạm vòm ngạc).";
+            }
+
+            if (scoreTen < 5.5) {
+                badge.textContent = "MỨC ĐỘ 1: CẦN LUYỆN TẬP CƠ BẢN";
+                badge.className = "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+                title.textContent = "Nhầm lẫn N – L ở mức độ rõ rệt, cần rèn lại khẩu hình gốc";
+                desc.textContent = `Bạn đạt ${scoreTen}/10 điểm. Hiện tại phản xạ đặt lưỡi và ghi nhớ quy tắc chính tả N – L của bạn chưa ổn định.${tendencyNote} Đừng lo lắng, chỉ cần kiên trì 15 phút mỗi ngày theo phác đồ dưới đây sẽ cải thiện rõ rệt sau 2 tuần.`;
+
+                remedyContainer.innerHTML = `
+                    <div class="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+                        <span class="text-xs font-bold text-rose-600 uppercase">Bước 1 • Cơ học lưỡi (5 phút/ngày)</span>
+                        <h5 class="font-bold text-slate-900 mt-1 mb-2">Bài tập "Bịt mũi & Uốn lưỡi" trước gương</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Đứng trước gương, tập đọc chậm các âm tiết đơn: <strong>Na - La, Nô - Lô, Nư - Lư</strong>. Khi đọc <strong>N</strong>, đặt tay lên cánh mũi cảm nhận độ rung; khi đọc <strong>L</strong>, nhìn vào gương thấy đầu lưỡi cong lên chạm vòm trên.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+                        <span class="text-xs font-bold text-amber-600 uppercase">Bước 2 • Chính tả nền tảng (5 phút/ngày)</span>
+                        <h5 class="font-bold text-slate-900 mt-1 mb-2">Chép chính tả 10 cặp từ đối lập</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Mỗi ngày chép tay 5 cặp từ trong Bảng Đối Chiếu (VD: <em>Nồi - Lồi, Nặng - Lặng, Nắm - Lắm</em>) và đặt một câu ngắn phân biệt nghĩa cho từng từ.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+                        <span class="text-xs font-bold text-teal-600 uppercase">Bước 3 • Đọc chậm Ngữ Văn (5 phút/ngày)</span>
+                        <h5 class="font-bold text-slate-900 mt-1 mb-2">Gạch chân chữ N/L trước khi đọc</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Dùng bút màu khoanh tròn tất cả chữ bắt đầu bằng N và L trong một đoạn thơ ngắn, đọc chậm từng tiếng, ngắt nghỉ rõ ràng trước khi tăng tốc.</p>
+                    </div>
+                `;
+            } else if (scoreTen < 8.5) {
+                badge.textContent = "MỨC ĐỘ 2: TRUNG BÌNH – CẦN TĂNG PHẢN XẠ";
+                badge.className = "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+                title.textContent = "Nắm được cơ bản nhưng còn bối rối khi nói nhanh hoặc gặp từ láy";
+                desc.textContent = `Bạn đạt ${scoreTen}/10 điểm. Bạn đã phân biệt được N và L ở các từ thông dụng, tuy nhiên khi gặp câu líu lưỡi tốc độ nhanh hoặc từ Hán Việt ít gặp vẫn dễ bị "líu" hoặc nhầm lẫn.${tendencyNote}`;
+
+                remedyContainer.innerHTML = `
+                    <div class="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+                        <span class="text-xs font-bold text-amber-600 uppercase">Bước 1 • Phản xạ tốc độ</span>
+                        <h5 class="font-bold text-slate-900 mt-1 mb-2">Chinh phục Câu Líu Lưỡi cấp Trung bình</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Chuyển sang tab <strong>Câu Líu Lưỡi</strong>, luyện đọc các câu đan xen dày đặc như <em>"Nàng Lê lên núi lấy nước nấu lòng"</em> với tốc độ tăng dần.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+                        <span class="text-xs font-bold text-teal-600 uppercase">Bước 2 • Mẹo Ngữ Văn</span>
+                        <h5 class="font-bold text-slate-900 mt-1 mb-2">Ghi nhớ quy tắc Từ Láy & Âm Đệm</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Áp dụng quy tắc: Láy vần luôn dùng <strong>L</strong> (<em>lơ mơ, lúng túng</em>), từ có âm đệm o/u dùng <strong>L</strong> (<em>loay hoay, luân lưu</em>) để loại trừ lỗi sai chính tả.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+                        <span class="text-xs font-bold text-indigo-600 uppercase">Bước 3 • Tự kiểm tra</span>
+                        <h5 class="font-bold text-slate-900 mt-1 mb-2">Ghi âm giọng đọc văn bản</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Tự đọc một đoạn văn xuôi trong sách giáo khoa Ngữ Văn, ghi âm lại và nghe đối chiếu để phát hiện những chỗ phát âm lướt.</p>
+                    </div>
+                `;
+            } else {
+                badge.textContent = "MỨC ĐỘ 3: CHUẨN XÁC & TỰ TIN";
+                badge.className = "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+                title.textContent = "Xuất sắc! Khả năng phân biệt N – L chuẩn mực";
+                desc.textContent = `Bạn đạt ${scoreTen}/10 điểm. Bạn làm chủ tốt khẩu hình phát âm cũng như các quy tắc chính tả Tiếng Việt trong ngữ cảnh văn học. Hãy tiếp tục duy trì phong độ này!`;
+
+                remedyContainer.innerHTML = `
+                    <div class="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+                        <span class="text-xs font-bold text-teal-600 uppercase">Nâng cao 1 • Diễn cảm</span>
+                        <h5 class="font-bold text-slate-900 mt-1 mb-2">Luyện đọc diễn cảm thơ văn</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Thực hành ngâm thơ, đọc diễn cảm các tác phẩm giàu nhạc tính để lời nói vừa chuẩn âm N – L vừa truyền cảm xúc tự nhiên.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+                        <span class="text-xs font-bold text-amber-600 uppercase">Nâng cao 2 • Thử thách cực đại</span>
+                        <h5 class="font-bold text-slate-900 mt-1 mb-2">Đọc nhanh Câu Líu Lưỡi cấp Thử thách</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Thử sức đọc liên tục 3 lần không vấp câu: <em>"Ông Lê lấp lỗ lò, ông Lò lấp lỗ lê..."</em> trong vòng dưới 10 giây.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+                        <span class="text-xs font-bold text-indigo-600 uppercase">Nâng cao 3 • Lan tỏa</span>
+                        <h5 class="font-bold text-slate-900 mt-1 mb-2">Hỗ trợ bạn bè cùng tiến bộ</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Chia sẻ các mẹo đặt lưỡi và quy tắc từ láy cho bạn cùng lớp để cùng giữ gìn sự trong sáng của Tiếng Việt.</p>
+                    </div>
+                `;
+            }
+
+            const detailsList = document.getElementById('result-details-list');
+            detailsList.innerHTML = userAnswers.map((item, idx) => {
+                const q = item.question;
+                let statusIcon = '';
+                let cardBorder = '';
+                if (item.skipped) {
+                    statusIcon = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">Bỏ qua</span>`;
+                    cardBorder = 'border-slate-200 bg-slate-50/50';
+                } else if (item.isCorrect) {
+                    statusIcon = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700"><i class="fa-solid fa-check mr-1"></i>Đạt chuẩn</span>`;
+                    cardBorder = 'border-emerald-200 bg-emerald-50/30';
+                } else {
+                    statusIcon = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-700"><i class="fa-solid fa-xmark mr-1"></i>Cần sửa</span>`;
+                    cardBorder = 'border-rose-200 bg-rose-50/30';
+                }
+
+                const qTitle = q.type === 'MCQ' ? (q.promptText || q.prompt) : `Đọc câu: “${q.targetText}”`;
+                const rightAnswerText = q.type === 'MCQ' ? q.answer : q.targetText;
+                const explainText = q.type === 'MCQ' ? q.explanation : q.hint;
+
+                return `
+                    <div class="p-4 rounded-2xl border ${cardBorder} text-sm">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <p class="font-bold text-slate-900">Câu ${idx + 1}: ${qTitle}</p>
+                            <div class="shrink-0">${statusIcon}</div>
+                        </div>
+                        <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-600 mb-1.5">
+                            <span><strong>Lựa chọn/Giọng đọc của bạn:</strong> ${item.userAnswer}</span>
+                            <span class="text-teal-800"><strong>Đáp án chuẩn:</strong> ${rightAnswerText}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 italic"><i class="fa-solid fa-circle-info text-amber-600 mr-1"></i>${explainText}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        let activeTimers = {};
+
+        function renderTwisters(levelFilter = 'all') {
+            const grid = document.getElementById('twisters-grid');
+            const list = levelFilter === 'all' ? tongueTwistersData : tongueTwistersData.filter(t => t.level === levelFilter);
+
+            grid.innerHTML = list.map(t => {
+                const badgeColor = t.level === 'easy' ? 'bg-emerald-100 text-emerald-800' : (t.level === 'medium' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
+                return `
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between gap-5">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeColor}">${t.levelLabel}</span>
+                                <span id="timer-display-${t.id}" class="font-mono text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">00.0s</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base mb-2">${t.title}</h4>
+                            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/70 mb-3">
+                                <p class="literary-quote text-base sm:text-lg font-bold text-slate-900 whitespace-pre-line leading-relaxed">“${t.text}”</p>
+                            </div>
+                            <p class="text-xs text-slate-600"><i class="fa-solid fa-bullseye text-teal-600 mr-1.5"></i>${t.focus}</p>
+                        </div>
+
+                        <div class="space-y-3 pt-3 border-t border-slate-100">
+                            <div id="twister-feedback-${t.id}" class="hidden"></div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button data-twister-speak="${t.id}" class="twister-speak-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors flex items-center gap-1.5">
+                                    <i class="fa-solid fa-volume-high text-teal-700"></i>
+                                    <span>Nghe mẫu</span>
+                                </button>
+                                <button id="timer-btn-${t.id}" onclick="toggleTwisterTimer(${t.id})" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition-colors flex items-center gap-1.5">
+                                    <i class="fa-solid fa-stopwatch"></i>
+                                    <span>Bấm giờ</span>
+                                </button>
+                                <button id="mic-twister-${t.id}" data-twister-mic="${t.id}" class="twister-mic-btn px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition-colors flex items-center gap-1.5 ml-auto">
+                                    <i class="fa-solid fa-microphone"></i>
+                                    <span>Đọc thử</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            grid.querySelectorAll('.twister-speak-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = Number(btn.getAttribute('data-twister-speak'));
+                    const item = tongueTwistersData.find(x => x.id === id);
+                    if (item) speakText(item.text.replace(/\n/g, ' '), 0.85);
+                });
+            });
+
+            grid.querySelectorAll('.twister-mic-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = Number(btn.getAttribute('data-twister-mic'));
+                    const item = tongueTwistersData.find(x => x.id === id);
+                    if (item) practiceTwisterMic(id, item.text.replace(/\n/g, ' '));
+                });
+            });
+        }
+
+        function filterTwisters(level) {
+            document.querySelectorAll('.twister-filter').forEach(btn => {
+                if (btn.getAttribute('data-level') === level) {
+                    btn.className = "twister-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-teal-700 text-white";
+                } else {
+                    btn.className = "twister-filter px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100";
+                }
+            });
+            renderTwisters(level);
+        }
+
+        function toggleTwisterTimer(id) {
+            const btn = document.getElementById(`timer-btn-${id}`);
+            const display = document.getElementById(`timer-display-${id}`);
+
+            if (activeTimers[id]) {
+                clearInterval(activeTimers[id].interval);
+                delete activeTimers[id];
+                btn.innerHTML = `<i class="fa-solid fa-stopwatch"></i><span>Bấm giờ</span>`;
+                btn.classList.remove('bg-rose-100', 'text-rose-800');
+                btn.classList.add('bg-amber-100', 'text-amber-900');
+            } else {
+                const startTime = Date.now();
+                btn.innerHTML = `<i class="fa-solid fa-stop"></i><span>Dừng</span>`;
+                btn.classList.remove('bg-amber-100', 'text-amber-900');
+                btn.classList.add('bg-rose-100', 'text-rose-800');
+
+                activeTimers[id] = {
+                    interval: setInterval(() => {
+                        const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+                        display.textContent = `${elapsed.padStart(4, '0')}s`;
+                    }, 100)
+                };
+            }
+        }
+
+        function practiceTwisterMic(id, targetText) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast("Trình duyệt không hỗ trợ nhận diện giọng nói. Bạn hãy dùng chức năng Bấm giờ đọc nhé!", "warning");
+                return;
+            }
+
+            const btn = document.getElementById(`mic-twister-${id}`);
+            const feedback = document.getElementById(`twister-feedback-${id}`);
+
+            try {
+                const recognition = new SpeechRecognition();
+                recognition.lang = 'vi-VN';
+                recognition.interimResults = false;
+
+                btn.innerHTML = `<i class="fa-solid fa-wave-square animate-pulse"></i><span>Đang nghe...</span>`;
+
+                recognition.onresult = (event) => {
+                    const spoken = event.results[0][0].transcript;
+                    const evalRes = evaluateSpokenNL(spoken, targetText);
+                    feedback.classList.remove('hidden');
+                    if (evalRes.isCorrect) {
+                        feedback.className = "p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900";
+                        feedback.innerHTML = `<strong><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Chuẩn xác!</strong> Hệ thống nghe được: “${spoken}”`;
+                    } else {
+                        feedback.className = "p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900";
+                        feedback.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1"></i>Cần luyện thêm:</strong> Hệ thống nghe được: “${spoken}”. Hãy chú ý uốn lưỡi chữ L và đẩy hơi lên mũi ở chữ N.`;
+                    }
+                };
+
+                recognition.onerror = () => {
+                    showToast("Không nhận diện được giọng nói. Vui lòng kiểm tra quyền Micro.", "warning");
+                };
+
+                recognition.onend = () => {
+                    if (btn) btn.innerHTML = `<i class="fa-solid fa-microphone"></i><span>Đọc thử</span>`;
+                };
+
+                recognition.start();
+            } catch (err) {
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-microphone"></i><span>Đọc thử</span>`;
+                showToast("Không thể truy cập Micro trong môi trường xem trước.", "warning");
+            }
+        }
+
+        function switchTab(tabName) {
+            ['handbook', 'test', 'practice'].forEach(name => {
+                const sec = document.getElementById(`section-${name}`);
+                const nav = document.getElementById(`nav-${name}`);
+                if (name === tabName) {
+                    sec.classList.remove('hidden');
+                    nav.classList.add('tab-active');
+                    nav.classList.remove('text-slate-600', 'hover:text-teal-700', 'hover:bg-white/70');
+                } else {
+                    sec.classList.add('hidden');
+                    nav.classList.remove('tab-active');
+                    nav.classList.add('text-slate-600', 'hover:text-teal-700', 'hover:bg-white/70');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function testVoiceSupport() {
+            speakText("Nói năng lưu loát, lúa nếp là lúa nếp làng.", 0.9);
+            showToast("Đang phát giọng đọc mẫu tiếng Việt...", "info");
+        }
+
+        function renderWordPairs(filterKeyword = '') {
+            const tbody = document.getElementById('word-pairs-body');
+            if (!tbody) return;
+            const kw = filterKeyword.toLowerCase().trim();
+
+            const filtered = wordPairsData.filter(item =>
+                item.nWord.toLowerCase().includes(kw) ||
+                item.lWord.toLowerCase().includes(kw) ||
+                item.nDesc.toLowerCase().includes(kw) ||
+                item.lDesc.toLowerCase().includes(kw)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">Không tìm thấy cặp từ phù hợp với từ khóa "${filterKeyword}".</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((pair, idx) => `
+                <tr class="hover:bg-amber-50/40 transition-colors">
+                    <td class="py-3.5 px-4 font-extrabold text-teal-800 text-base">${pair.nWord}</td>
+                    <td class="py-3.5 px-4 text-slate-600">${pair.nDesc}</td>
+                    <td class="py-3.5 px-4 font-extrabold text-amber-800 text-base border-l border-slate-200">${pair.lWord}</td>
+                    <td class="py-3.5 px-4 text-slate-600">${pair.lDesc}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button data-pair-idx="${idx}" class="pair-speak-btn w-9 h-9 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 inline-flex items-center justify-center transition-colors" title="Nghe câu ví dụ">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            tbody.querySelectorAll('.pair-speak-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const i = Number(btn.getAttribute('data-pair-idx'));
+                    const item = filtered[i];
+                    if (item) speakText(`${item.nWord} — ${item.lWord}. ${item.sentence}`, 0.88);
+                });
+            });
+        }
+
+        function filterWordPairs() {
+            const val = document.getElementById('pair-search').value;
+            renderWordPairs(val);
+        }
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let activeRecognition = null;
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startNewTest() {
+            const selectedMcqs = shuffleArray(mcqBank).slice(0, 8).map(q => ({
+                ...q,
+                type: 'MCQ',
+                options: shuffleArray(q.options)
+            }));
+            const selectedVoice = shuffleArray(voiceTestBank).slice(0, 4).map(v => ({
+                ...v,
+                type: 'VOICE'
+            }));
+
+            currentQuestions = [...selectedMcqs, ...selectedVoice];
+            currentIndex = 0;
+            userAnswers = [];
+            currentVoiceEvaluation = null;
+
+            document.getElementById('test-intro-card').classList.add('hidden');
+            document.getElementById('test-result-area').classList.add('hidden');
+            document.getElementById('test-active-area').classList.remove('hidden');
+
+            renderCurrentQuestion();
+        }
+
+        function nextQuestionOrFinish() {
+            currentVoiceEvaluation = null;
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                showFinalResults();
+            }
+        }
+
+        function skipVoiceQuestion() {
+            const q = currentQuestions[currentIndex];
+            userAnswers.push({
+                question: q,
+                userAnswer: "(Đã bỏ qua)",
+                isCorrect: false,
+                skipped: true,
+                errorType: null
+            });
+            nextQuestionOrFinish();
+        }
+
+        function confirmVoiceQuestion() {
+            const q = currentQuestions[currentIndex];
+            if (!currentVoiceEvaluation) {
+                skipVoiceQuestion();
+                return;
+            }
+            userAnswers.push({
+                question: q,
+                userAnswer: `“${currentVoiceEvaluation.spoken}”`,
+                isCorrect: currentVoiceEvaluation.isCorrect,
+                skipped: false,
+                errorType: currentVoiceEvaluation.errorType
+            });
+            nextQuestionOrFinish();
+        }
+
+        function evaluateSpokenNL(spokenText, targetText) {
+            const clean = str => str.toLowerCase().replace(/[.,!?;:"“”()]/g, '').trim();
+            const spokenWords = clean(spokenText).split(/\s+/);
+            const targetWords = clean(targetText).split(/\s+/);
+
+            let matched = 0;
+            let errorType = null;
+
+            targetWords.forEach(tw => {
+                if (spokenWords.includes(tw)) {
+                    matched++;
+                } else if (tw.startsWith('n')) {
+                    const swapped = 'l' + tw.slice(1);
+                    if (spokenWords.includes(swapped)) errorType = "N_TO_L";
+                } else if (tw.startsWith('l')) {
+                    const swapped = 'n' + tw.slice(1);
+                    if (spokenWords.includes(swapped)) errorType = "L_TO_N";
+                }
+            });
+
+            const ratio = targetWords.length > 0 ? matched / targetWords.length : 0;
+            const isCorrect = ratio >= 0.75 && !errorType;
+            return { isCorrect, errorType };
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderWordPairs();
+            renderTwisters();
+            refreshViVoices();
+        });
+    </script>
+</body>
+</html>
